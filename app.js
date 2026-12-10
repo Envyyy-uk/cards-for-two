@@ -2,7 +2,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
-  const STORE = "pcd_state_v2";
+  const STORE = "pcd_state_v3";
   const SESSION_PW = "pcd_pw";
   const PIN_LEN = 6;
 
