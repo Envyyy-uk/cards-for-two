@@ -2,7 +2,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
-  const STORE = "pcd_state_v1";
+  const STORE = "pcd_state_v2";
   const SESSION_PW = "pcd_pw";
   const PIN_LEN = 6;
 
@@ -199,7 +199,7 @@
     $("#fType").textContent = type === "truth" ? "ПРАВДА" : "ДІЯ";
     $("#fLv").textContent = fire(c.lv);
     $("#fText").textContent = c.text;
-    $("#fFor").textContent = `для ${S.names[S.turn]}`;
+    $("#fFor").textContent = `${S.names[S.turn]} → ${S.names[1 - S.turn]}`;
     $("#fNum").textContent = `#${c.i + 1}`;
 
     buzz(20);
