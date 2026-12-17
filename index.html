@@ -19,13 +19,16 @@
 
 <!-- ───── Замок ───── -->
 <section id="lock" class="screen active">
+  <div class="langs corner" role="group" aria-label="Мова / Язык">
+    <button data-lang="uk">УКР</button><button data-lang="ru">РУС</button>
+  </div>
   <div class="lock-wrap">
     <div class="logo">
-      <span class="logo-t">ПРАВДА</span>
-      <span class="logo-or">чи</span>
-      <span class="logo-d">ДІЯ</span>
+      <span class="logo-t" data-i18n="logoT">ПРАВДА</span>
+      <span class="logo-or" data-i18n="logoOr">чи</span>
+      <span class="logo-d" data-i18n="logoD">ДІЯ</span>
     </div>
-    <p class="badge18">18+ · тільки для двох</p>
+    <p class="badge18" data-i18n="badge">18+ · тільки для двох</p>
     <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="lock-msg" id="lockMsg">Введи пароль</p>
     <div class="pad" id="pad">
@@ -40,28 +43,70 @@
 <!-- ───── Налаштування гри ───── -->
 <section id="setup" class="screen">
   <div class="panel">
-    <h1 class="h">Хто грає?</h1>
-    <div class="names">
-      <label class="field"><span>Гравець 1</span><input id="p1" maxlength="16" placeholder="Ім'я" autocomplete="off"></label>
-      <span class="heart">♥</span>
-      <label class="field"><span>Гравець 2</span><input id="p2" maxlength="16" placeholder="Ім'я" autocomplete="off"></label>
+    <div class="panel-head">
+      <h1 class="h" data-i18n="whoPlays">Хто грає?</h1>
+      <div class="langs" role="group" aria-label="Мова / Язык">
+        <button data-lang="uk">УКР</button><button data-lang="ru">РУС</button>
+      </div>
     </div>
+    <div class="names">
+      <div class="player">
+        <label class="field"><span data-i18n="player1">Гравець 1</span><input id="p1" maxlength="16" placeholder="Ім'я" data-i18n-ph="namePh" autocomplete="off"></label>
+        <div class="sex" data-p="0">
+          <button data-sex="m">♂ <span data-i18n="male">Чоловік</span></button>
+          <button data-sex="f">♀ <span data-i18n="female">Жінка</span></button>
+        </div>
+      </div>
+      <span class="heart">♥</span>
+      <div class="player">
+        <label class="field"><span data-i18n="player2">Гравець 2</span><input id="p2" maxlength="16" placeholder="Ім'я" data-i18n-ph="namePh" autocomplete="off"></label>
+        <div class="sex" data-p="1">
+          <button data-sex="m">♂ <span data-i18n="male">Чоловік</span></button>
+          <button data-sex="f">♀ <span data-i18n="female">Жінка</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="warn" id="sexWarn" data-i18n="pickSex" hidden>Оберіть стать обох гравців</p>
 
-    <h2 class="sub">Наскільки гаряче?</h2>
+    <h2 class="sub" data-i18n="howHot">Наскільки гаряче?</h2>
     <div class="levels" id="levels">
-      <button data-lv="1"><b>🔥</b><span>Розігрів</span><small>поцілунки, флірт</small></button>
-      <button data-lv="2"><b>🔥🔥</b><span>Гаряче</span><small>роздягання, дотики</small></button>
-      <button data-lv="3"><b>🔥🔥🔥</b><span>Без гальм</span><small>секс і фантазії</small></button>
-      <button data-lv="up" class="wide"><b>📈</b><span>Наростання</span><small>від розігріву до без гальм — рівень росте кожні 10 ходів</small></button>
+      <button data-lv="1"><b>🔥</b><span data-i18n="lv1">Розігрів</span><small data-i18n="lv1d">поцілунки, флірт</small></button>
+      <button data-lv="2"><b>🔥🔥</b><span data-i18n="lv2">Гаряче</span><small data-i18n="lv2d">роздягання, дотики</small></button>
+      <button data-lv="3"><b>🔥🔥🔥</b><span data-i18n="lv3">Без гальм</span><small data-i18n="lv3d">секс і фантазії</small></button>
+      <button data-lv="up" class="wide"><b>📈</b><span data-i18n="lvUp">Наростання</span><small data-i18n="lvUpd">від розігріву до без гальм — рівень росте кожні 10 ходів</small></button>
     </div>
 
     <div class="rules">
-      <b>Правила:</b> ходите по черзі. Відмовився(-лась) від завдання — тягнеш штраф.
-      Стоп-слово зупиняє гру одразу, без образ. Все — тільки за взаємною згодою.
+      <b data-i18n="rulesB">Правила:</b> <span data-i18n="rules">ходите по черзі. Відмовився(-лась) від завдання — тягнеш штраф.
+      Стоп-слово зупиняє гру одразу, без образ. Все — тільки за взаємною згодою.</span>
     </div>
 
-    <button class="cta" id="start">Почати гру</button>
-    <button class="link" id="resume" hidden>Продовжити попередню гру</button>
+    <button class="cta" id="start" data-i18n="start">Почати гру</button>
+    <button class="link" id="resume" data-i18n="resume" hidden>Продовжити попередню гру</button>
+  </div>
+</section>
+
+<!-- ───── Угода гравців ───── -->
+<section id="deal" class="screen">
+  <div class="panel deal">
+    <p class="sheet-k" data-i18n="dealKicker">перед грою</p>
+    <h1 class="h" data-i18n="dealH">Угода гравців</h1>
+    <p class="deal-pre" id="dealPre"></p>
+    <ol class="deal-list" id="dealList"></ol>
+    <label class="field"><span data-i18n="stopWord">Ваше стоп-слово</span><input id="stopWord" maxlength="24" placeholder="ананас" data-i18n-ph="stopPh" autocomplete="off"></label>
+    <div class="sigs">
+      <div class="sig">
+        <div class="sig-top"><span><span data-i18n="signBy">Підпис</span>: <b id="sigName0"></b></span><button class="mini" data-clear="0" data-i18n="clear">Стерти</button></div>
+        <canvas class="sig-pad" id="sig0"></canvas>
+      </div>
+      <div class="sig">
+        <div class="sig-top"><span><span data-i18n="signBy">Підпис</span>: <b id="sigName1"></b></span><button class="mini" data-clear="1" data-i18n="clear">Стерти</button></div>
+        <canvas class="sig-pad" id="sig1"></canvas>
+      </div>
+    </div>
+    <p class="warn" id="dealMsg" hidden></p>
+    <button class="cta" id="dealSign" data-i18n="signSave">Підписати й зберегти PDF</button>
+    <button class="link" id="dealSkip" data-i18n="back">Назад</button>
   </div>
 </section>
 
@@ -70,7 +115,7 @@
   <header class="top">
     <button class="icon" id="menuBtn" aria-label="Меню">☰</button>
     <div class="turn">
-      <small>Хід</small>
+      <small data-i18n="turn">Хід</small>
       <strong id="turnName">—</strong>
     </div>
     <div class="lvl" id="lvlChip">🔥</div>
@@ -88,7 +133,7 @@
         <div class="back-art">
           <span class="bt">П</span><span class="bx">×</span><span class="bd">Д</span>
         </div>
-        <p class="back-hint">Обирай</p>
+        <p class="back-hint" data-i18n="choose">Обирай</p>
       </div>
       <div class="face front" id="front">
         <div class="f-top">
@@ -97,7 +142,7 @@
         </div>
         <p class="f-text" id="fText"></p>
         <div class="f-bot">
-          <span id="fFor">для —</span>
+          <span id="fFor">—</span>
           <span id="fNum">#1</span>
         </div>
       </div>
@@ -105,38 +150,44 @@
   </div>
 
   <div class="choose" id="choose">
-    <button class="big truth" data-t="truth"><span>Правда</span><small id="leftT">100</small></button>
-    <button class="big dare" data-t="dare"><span>Дія</span><small id="leftD">100</small></button>
+    <button class="big truth" data-t="truth"><span data-i18n="truth">Правда</span><small id="leftT">100</small></button>
+    <button class="big dare" data-t="dare"><span data-i18n="dare">Дія</span><small id="leftD">100</small></button>
   </div>
   <div class="resolve" id="resolve" hidden>
-    <button class="big ok" id="done"><span>Виконано</span><small>+1 бал</small></button>
-    <button class="big pass" id="pass"><span>Пас</span><small>штраф</small></button>
+    <button class="big ok" id="done"><span data-i18n="done">Виконано</span><small data-i18n="plus1">+1 бал</small></button>
+    <button class="big pass" id="pass"><span data-i18n="pass">Пас</span><small data-i18n="fine">штраф</small></button>
   </div>
 </section>
 
 <!-- ───── Штраф ───── -->
 <div class="modal" id="penalty" hidden>
   <div class="sheet">
-    <p class="sheet-k">Штраф для <b id="penName"></b></p>
+    <p class="sheet-k"><span data-i18n="penFor">Штраф для</span> <b id="penName"></b></p>
     <p class="sheet-t" id="penText"></p>
-    <button class="cta" id="penOk">Прийнято</button>
+    <button class="cta" id="penOk" data-i18n="accepted">Прийнято</button>
   </div>
 </div>
 
 <!-- ───── Меню ───── -->
 <div class="modal" id="menu" hidden>
   <div class="sheet">
-    <p class="sheet-k">Меню</p>
-    <div class="menu-levels" id="menuLevels">
-      <button data-lv="1">🔥 Розігрів</button>
-      <button data-lv="2">🔥🔥 Гаряче</button>
-      <button data-lv="3">🔥🔥🔥 Без гальм</button>
-      <button data-lv="up">📈 Наростання</button>
+    <div class="panel-head">
+      <p class="sheet-k" data-i18n="menu">Меню</p>
+      <div class="langs" role="group" aria-label="Мова / Язык">
+        <button data-lang="uk">УКР</button><button data-lang="ru">РУС</button>
+      </div>
     </div>
-    <button class="row" id="mSwap">Передати хід іншому</button>
-    <button class="row" id="mNew">Нова гра</button>
-    <button class="row danger" id="mLock">Заблокувати</button>
-    <button class="link" id="mClose">Закрити</button>
+    <div class="menu-levels" id="menuLevels">
+      <button data-lv="1">🔥 <span data-i18n="lv1">Розігрів</span></button>
+      <button data-lv="2">🔥🔥 <span data-i18n="lv2">Гаряче</span></button>
+      <button data-lv="3">🔥🔥🔥 <span data-i18n="lv3">Без гальм</span></button>
+      <button data-lv="up">📈 <span data-i18n="lvUp">Наростання</span></button>
+    </div>
+    <button class="row" id="mDeal" data-i18n="dealH">Угода гравців</button>
+    <button class="row" id="mSwap" data-i18n="swap">Передати хід іншому</button>
+    <button class="row" id="mNew" data-i18n="newGame">Нова гра</button>
+    <button class="row danger" id="mLock" data-i18n="lock">Заблокувати</button>
+    <button class="link" id="mClose" data-i18n="close">Закрити</button>
   </div>
 </div>
 

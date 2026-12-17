@@ -15,8 +15,18 @@ const src = readFileSync(new URL("./cards.js", import.meta.url), "utf8");
 const ctx = { window: {} };
 vm.runInNewContext(src, ctx);
 const cards = ctx.window.CARDS;
-if (!cards?.truth?.length || !cards?.dare?.length) throw new Error("cards.js is empty");
-console.log(`truth: ${cards.truth.length}, dare: ${cards.dare.length}`);
+// Мови мають збігатися картка в картку: номер картки й рівень спільні для всіх мов.
+const langs = Object.keys(cards || {});
+if (!langs.includes("uk")) throw new Error("cards.js: no uk deck");
+for (const l of langs) {
+  for (const t of ["truth", "dare"]) {
+    const a = cards[l]?.[t], b = cards.uk[t];
+    if (!a?.length) throw new Error(`cards.js: ${l}.${t} is empty`);
+    if (a.length !== b.length || a.some((c, i) => c[0] !== b[i][0]))
+      throw new Error(`cards.js: ${l}.${t} does not line up with uk.${t}`);
+  }
+  console.log(`${l} — truth: ${cards[l].truth.length}, dare: ${cards[l].dare.length}`);
+}
 
 const { subtle } = globalThis.crypto;
 const enc = new TextEncoder();

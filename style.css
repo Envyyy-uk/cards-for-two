@@ -171,3 +171,37 @@ input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ── Мова ── */
+.langs{display:inline-flex;padding:3px;border-radius:99px;background:var(--glass);border:1px solid var(--line);flex-shrink:0}
+.langs button{padding:6px 11px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mute);transition:.2s}
+.langs button.sel{background:linear-gradient(135deg,var(--dare1),#b23cff);color:var(--ink)}
+.langs.corner{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html[lang=ru] .logo-d{font-size:clamp(36px,11vw,56px)}
+
+/* ── Гравці й стать ── */
+.names{align-items:flex-start}
+.player{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.names .heart{padding-top:30px}
+.sex{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sex button{padding:10px 4px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font-size:13px;font-weight:700;transition:.2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sex button.sel[data-sex=m]{border-color:transparent;background:linear-gradient(135deg,rgba(54,197,255,.35),rgba(123,92,255,.4));box-shadow:0 0 0 2px var(--truth2) inset}
+.sex button.sel[data-sex=f]{border-color:transparent;background:linear-gradient(135deg,rgba(255,45,111,.4),rgba(255,138,61,.3));box-shadow:0 0 0 2px var(--dare1) inset}
+.sex.need{animation:shake .45s}
+.warn{font-size:13px;color:#ff8fab;text-align:center}
+@media (max-width:380px){.sex button{font-size:12px}.sex{grid-template-columns:1fr}}
+
+/* ── Угода ── */
+.deal{gap:14px}
+.deal-pre{font-size:14px;line-height:1.55}
+.deal-list{padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5;color:#e8d9e3}
+.deal-list li::marker{color:var(--gold);font-weight:800}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.sigs{grid-template-columns:1fr}}
+.sig{display:flex;flex-direction:column;gap:6px}
+.sig-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.sig-top b{color:var(--ink)}
+.mini{font-size:12px;color:var(--mute);text-decoration:underline;padding:2px 4px}
+.sig-pad{width:100%;height:130px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,210,122,.45);touch-action:none;cursor:crosshair;display:block}
+.sig-pad.empty{background:rgba(255,255,255,.04) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='20'><text x='0' y='15' font-size='14' fill='%23ffffff33' font-family='sans-serif'>✍</text></svg>") no-repeat 12px calc(100% - 8px)}
