@@ -542,13 +542,7 @@
       const blob = await dealPdf();
       const d = new Date();
       const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${t("file")}-${stamp}.pdf`;
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      await savePdf(blob, `${t("file")}-${stamp}.pdf`);
       buzz([20, 30, 20]);
       msg.hidden = true;
       S.signed = true;
@@ -565,6 +559,17 @@
       busy = false;
     }
   });
+
+  // Після підпису PDF одразу скачується файлом.
+  async function savePdf(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
 
   // Малює угоду на аркуші A4 (150 dpi) і загортає JPEG у мінімальний PDF.
   async function dealPdf() {
@@ -691,7 +696,19 @@
   $("#mNew").addEventListener("click", () => { closeModals(); afterUnlock(); $("#resume").hidden = true; });
   $("#mLock").addEventListener("click", lock);
 
+  // ───────── Без збільшення ─────────
+  // iPhone ігнорує user-scalable=no, тому щипок двома пальцями блокуємо вручну.
+  ["gesturestart", "gesturechange", "gestureend"].forEach((ev) =>
+    document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
+  document.addEventListener("touchmove", (e) => {
+    if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault();
+  }, { passive: false });
+  // подвійний тап вимикає touch-action: manipulation у style.css
+
   // ───────── Старт ─────────
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
   applyLang();
   const saved = sessionStorage.getItem(SESSION_PW);
   if (saved) tryUnlock(saved, true);
