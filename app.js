@@ -703,7 +703,26 @@
   document.addEventListener("touchmove", (e) => {
     if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault();
   }, { passive: false });
-  // подвійний тап вимикає touch-action: manipulation у style.css
+  // Подвійний тап: основне — touch-action: manipulation у style.css. Запасний варіант для
+  // Safari, де це не спрацьовує: другий швидкий тап скасовуємо (щоб не було збільшення)
+  // і самі віддаємо клік, щоб тап не загубився (напр. «11» на клавіатурі пароля).
+  let lastTap = 0, startX = 0, startY = 0;
+  document.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }
+  }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (e.touches.length || e.changedTouches.length !== 1) return;
+    const t = e.changedTouches[0];
+    if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10) { lastTap = 0; return; } // це свайп, не тап
+    const now = Date.now();
+    const quick = now - lastTap < 350;
+    lastTap = now;
+    if (!quick) return;
+    const el = e.target instanceof Element ? e.target : e.target.parentElement;
+    if (!el || el.closest("input, textarea, select, .sig-pad")) return;
+    e.preventDefault();
+    el.click();
+  }, { passive: false });
 
   // ───────── Старт ─────────
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
