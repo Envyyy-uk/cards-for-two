@@ -511,6 +511,14 @@
     show("deal");
     $("#deal .panel").scrollTop = 0;
     requestAnimationFrame(() => pads.forEach((p) => p.size()));
+    preloadPdfFonts();
+  }
+  function preloadPdfFonts() {
+    try {
+      document.fonts.load("900 60px Unbounded", "УГОДАСОГЛАШЕНИЕ");
+      document.fonts.load("400 26px Manrope", "Ми та їй Мы и её");
+      document.fonts.load("800 26px Manrope", "Ми та їй Мы и её");
+    } catch { /* без шрифтів буде системний */ }
   }
   $("#stopWord").addEventListener("input", () => {
     localStorage.setItem(STOP_KEY, $("#stopWord").value.trim());
@@ -526,7 +534,9 @@
     if (dealMode === "menu") show("game");
     else show("setup");
   });
-  $("#dealSign").addEventListener("click", async () => {
+  // PDF будується і скачується синхронно, прямо в обробнику натискання:
+  // якщо між тапом і скачуванням є await, телефон вважає це не діями людини й блокує файл.
+  $("#dealSign").addEventListener("click", () => {
     if (busy) return;
     const msg = $("#dealMsg");
     if (pads.some((p) => !p.strokes.length)) {
@@ -536,13 +546,11 @@
       return;
     }
     busy = true;
-    msg.textContent = t("saving");
-    msg.hidden = false;
     try {
-      const blob = await dealPdf();
+      const blob = dealPdf();
       const d = new Date();
       const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      await savePdf(blob, `${t("file")}-${stamp}.pdf`);
+      savePdf(blob, `${t("file")}-${stamp}.pdf`);
       buzz([20, 30, 20]);
       msg.hidden = true;
       S.signed = true;
@@ -561,9 +569,10 @@
   });
 
   // Після підпису PDF одразу скачується файлом.
-  async function savePdf(blob, name) {
+  // Тип octet-stream — щоб Safari на iPhone саме скачував файл, а не відкривав перегляд.
+  function savePdf(blob, name) {
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob([blob], { type: "application/octet-stream" }));
     a.download = name;
     document.body.append(a);
     a.click();
@@ -572,15 +581,8 @@
   }
 
   // Малює угоду на аркуші A4 (150 dpi) і загортає JPEG у мінімальний PDF.
-  async function dealPdf() {
+  function dealPdf() {
     const W = 1240, H = 1754, M = 110;
-    try {
-      await Promise.all([
-        document.fonts.load("900 60px Unbounded", "УГОДАСОГЛАШЕНИЕ"),
-        document.fonts.load("400 26px Manrope", "Ми та їй Мы и её"),
-        document.fonts.load("800 26px Manrope", "Ми та їй Мы и её")
-      ]);
-    } catch { /* шрифти не завантажились — буде системний */ }
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     const g = cv.getContext("2d");
@@ -648,8 +650,8 @@
     g.textAlign = "right";
     g.fillText("18+ ♥", W - M, H - 70);
 
-    const jpg = await new Promise((res) => cv.toBlob(res, "image/jpeg", 0.9));
-    return pdfFromJpeg(new Uint8Array(await jpg.arrayBuffer()), W, H);
+    const jpg = Uint8Array.from(atob(cv.toDataURL("image/jpeg", 0.9).split(",")[1]), (c) => c.charCodeAt(0));
+    return pdfFromJpeg(jpg, W, H);
   }
 
   function pdfFromJpeg(jpeg, w, h) {
